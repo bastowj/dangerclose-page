@@ -20,7 +20,7 @@ pnpm test          # Run Jest tests
 
 Run `typecheck` as its own gate: `next build` only typechecks files in its build graph, so **type errors in `__tests__/` are invisible to the build** and `tsc --noEmit` is the only thing that catches them.
 
-**After changing dependencies**, run `pnpm audit` and record fixes or accepted findings in `CVE.log`. Raise transitive pins with `pnpm.overrides` in `package.json`.
+**After changing dependencies**, run `pnpm audit` and record fixes or accepted findings in `CVE.log`. Raise transitive pins with `overrides` in `pnpm-workspace.yaml`; pnpm ignores a `pnpm` field in `package.json`. A new dependency with a build script needs an `allowBuilds` entry there.
 
 ## Architecture
 
@@ -113,6 +113,6 @@ Prefer the arbitrary-value form for consistency with the bulk of `globals.css`, 
 
 **Testing**: Jest with two projects, split by extension across the whole of `src/` — `**/__tests__/**/*.test.ts` under node, `**/__tests__/**/*.test.tsx` under jsdom. Keep those globs broad: a narrower one silently collects a file into neither project, so it never runs and never fails. Put a test in the `__tests__` directory next to what it covers. Tests that reach the content layer mock `content-collections` with `{ virtual: true }`, since the generated module only exists after a build.
 
-**Dependency overrides**: `pnpm.overrides` in `package.json` pins vulnerable transitive deps; `CVE.log` records why. `brace-expansion` is overridden **per major** (`@1`, `@2`, `@5`) and must never be collapsed into one unscoped pin — forcing v5 everywhere breaks the `minimatch@3` that `eslint-config-next`'s bundled plugins (`import`, `jsx-a11y`, `react`) still use. ESLint 10 runs outside `eslint-plugin-react`'s declared peer range (`^9.7`), so expect a pnpm peer warning; if lint starts crashing after an update, check that plugin first. TypeScript is held at 6: `ts-jest` requires `<7`, and `typescript-eslint` refuses TS 7.
+**Dependency overrides**: `overrides` in `pnpm-workspace.yaml` pins vulnerable transitive deps; `CVE.log` records why. `brace-expansion` is overridden **per major** (`@1`, `@2`, `@5`) and must never be collapsed into one unscoped pin — forcing v5 everywhere breaks the `minimatch@3` that `eslint-config-next`'s bundled plugins (`import`, `jsx-a11y`, `react`) still use. ESLint 10 runs outside `eslint-plugin-react`'s declared peer range (`^9.7`), so expect a pnpm peer warning; if lint starts crashing after an update, check that plugin first. TypeScript is held at 6: `ts-jest` requires `<7`, and `typescript-eslint` refuses TS 7.
 
 **Path alias**: `@/*` maps to `src/*`.

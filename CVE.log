@@ -1,7 +1,7 @@
 # CVE log
 
 Audit findings and what was decided. Current state: `pnpm audit`.
-Transitive pins are raised via `pnpm.overrides` in `package.json`.
+Transitive pins are raised via `overrides` in `pnpm-workspace.yaml`.
 
 ## 2026-12-28 — resolved 1 finding
 
@@ -16,6 +16,12 @@ Routine updates: `@content-collections/next` to 0.2.14 and `ts-jest` to 29.4.16.
 
 `pnpm audit` reports 0. ESLint, Prettier, `pnpm typecheck`, `pnpm test` (91
 tests), and `pnpm build` pass.
+
+**pnpm 10.33.0 → 12.31.0**: settings moved from `package.json` to
+`pnpm-workspace.yaml`, with `onlyBuiltDependencies` replaced by `allowBuilds`.
+`@parcel/watcher` is explicitly denied; its build script was already ignored.
+No resolved version changed; pnpm 12 also pins itself in the lockfile. The same
+checks pass under pnpm 12.
 
 Still held: `typescript` 6 (`ts-jest` 29.4.16 requires `<7`;
 `typescript-eslint` 8.78.0 requires `<6.1.0`) and `@types/node` 24, to match
