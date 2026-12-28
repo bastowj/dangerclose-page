@@ -1,6 +1,8 @@
 import { getAllBlogPosts } from "@/lib/blog";
 import { SITE_CONFIG } from "@/constants/config";
 
+export const dynamic = "force-static";
+
 const escapeXml = (s: string) =>
   s
     .replace(/&/g, "&amp;")

@@ -3,6 +3,24 @@
 Audit findings and what was decided. Current state: `pnpm audit`.
 Transitive pins are raised via `pnpm.overrides` in `package.json`.
 
+## 2026-12-28 — resolved 1 finding
+
+| Package | From → To | How | Advisories resolved |
+| ------- | --------- | --- | ------------------- |
+| parse5 | 7.3.0 → 8.1.1 | scoped override | GHSA-wp8c-jm64-5g84 (high, denial of service) |
+
+This closes the finding accepted on 2026-12-22. `parse5` 8 is ESM-only and
+`jsdom` 26 declares 7, but the jsdom test suites pass with it on Node 24.
+
+Routine updates: `@content-collections/next` to 0.2.14 and `ts-jest` to 29.4.16.
+
+`pnpm audit` reports 0. ESLint, Prettier, `pnpm typecheck`, `pnpm test` (91
+tests), and `pnpm build` pass.
+
+Still held: `typescript` 6 (`ts-jest` 29.4.16 requires `<7`;
+`typescript-eslint` 8.78.0 requires `<6.1.0`) and `@types/node` 24, to match
+the Node 24 runtime.
+
 ## 2026-12-22 — dependency refresh, accepted 1 finding
 
 Raised `next` and `eslint-config-next` to 16.5.3, `@content-collections/core`
@@ -16,7 +34,7 @@ to 3.10.3, `@testing-library/user-event` to 14.6.15 and `@types/react` to
   Vitest below 5.
 - `@types/node` 25 → 24.19.5, to match the Node 24 runtime.
 
-**Accepted (Open):** `parse5` 7.3.0, GHSA-wp8c-jm64-5g84 (high, denial of
+**Accepted (resolved 2026-12-28):** `parse5` 7.3.0, GHSA-wp8c-jm64-5g84 (high, denial of
 service), fixed in 8.1.1. It is test-only, reached through
 `jest-environment-jsdom` (`jsdom` 26 and `@types/jsdom` 21), and only parses
 markup from this repository's own tests. Not overridden because `parse5` 8 is
